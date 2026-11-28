@@ -67,7 +67,7 @@ void main() {
     // unlit caves keep a floor of light.
     vec4 lightData = texture(colortex1, texcoord);
     vec2 lightmap = clamp((lightData.xy * 16.0 - 0.5) / 15.0, 0.0, 1.0);
-    // Blue is 0 for lit geometry, 0.5 for glowing eyes and 1 where nothing wrote it.
+    // Blue is 0 for lit geometry, 0.5 for glowing eyes and particles, and 1 where nothing wrote it.
     bool emissive = abs(lightData.z - 0.5) < 0.25;
     vec3 encodedNormal = texture(colortex2, texcoord).rgb;
     vec3 normal = normalize((encodedNormal - 0.5) * 2.0);
