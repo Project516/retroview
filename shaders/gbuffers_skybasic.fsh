@@ -16,10 +16,9 @@ float fogify(float x, float w) {
 
 vec3 calcSkyColor(vec3 pos) {
     float upDot = dot(pos, gbufferModelView[1].xyz);
-    if (dot(skyColor, skyColor) < 0.001) {
-        return skyColor;
-    }
-    return mix(skyColor, fogColor, fogify(max(upDot, 0.0), 0.25));
+    vec3 graded = mix(skyColor, fogColor, fogify(max(upDot, 0.0), 0.25));
+    // Ramp in so a near-black sky (End, night) stays flat without a pop.
+    return mix(skyColor, graded, smoothstep(0.02, 0.12, length(skyColor)));
 }
 
 vec3 screenToView(vec3 screenPos) {
