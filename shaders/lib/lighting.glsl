@@ -12,7 +12,7 @@ uniform mat4 shadowModelView;
 uniform mat4 shadowProjection;
 uniform bool hasSkylight;
 
-const vec3 blocklightColor = vec3(1.0, 0.5, 0.08);
+const vec3 blocklightColor = vec3(1.0, 0.88, 0.76);
 const vec3 skylightColor = vec3(0.05, 0.15, 0.3);
 const vec3 sunlightColor = vec3(1.0);
 const vec3 moonlightColor = vec3(0.35, 0.45, 0.75);
