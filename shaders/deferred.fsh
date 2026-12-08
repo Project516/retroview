@@ -52,6 +52,6 @@ void main() {
         color.rgb *= getLighting(lightmap, normal, feetPlayerPos);
     }
 
-    // Translucents are drawn over this next and composite decodes it all at once.
+    // Encoded to match the translucent passes drawn over this; composite decodes it all at once.
     color.rgb = pow(color.rgb, vec3(1.0 / 2.2));
 }
