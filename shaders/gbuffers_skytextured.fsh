@@ -2,6 +2,7 @@
 
 uniform sampler2D gtexture;
 uniform vec3 skyColor;
+uniform bool hasSkylight;
 
 uniform float alphaTestRef = 0.1;
 
@@ -16,7 +17,9 @@ void main() {
     if (color.a < alphaTestRef) {
         discard;
     }
-    color.a *= smoothstep(0.02, 0.12, length(skyColor));
+    if (!hasSkylight) {
+        color.a *= smoothstep(0.02, 0.12, length(skyColor));
+    }
     if (color.a <= 0.0) {
         discard;
     }
