@@ -12,10 +12,11 @@ in vec4 glcolor;
 in vec3 normal;
 in vec3 feetPlayerPos;
 
-/* RENDERTARGETS: 0 */
+/* RENDERTARGETS: 0,1 */
 #define color gl_FragData[0]
+#define lightLevelData gl_FragData[1]
 
-// Translucent block entities and sign text draw after deferred, so this pass lights itself.
+// Sign text and translucent block entities usually draw after deferred, so this pass lights itself.
 void main() {
     color = texture(gtexture, texcoord) * glcolor;
     if (color.a < alphaTestRef) {
@@ -26,4 +27,6 @@ void main() {
     color.rgb = pow(color.rgb, vec3(2.2));
     color.rgb *= getLighting(lightmap, normal, feetPlayerPos);
     color.rgb = pow(color.rgb, vec3(1.0 / 2.2));
+    // 26.4 draws banner patterns here before deferred; mark them emissive so deferred does not light them again.
+    lightLevelData = vec4(0.0, 0.0, 0.5, 1.0);
 }
