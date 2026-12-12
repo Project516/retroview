@@ -16,6 +16,7 @@ void main() {
     if (color.a < alphaTestRef) {
         discard;
     }
-    // The beam draws before deferred and is full bright, so mark it emissive.
-    lightLevelData = vec4(0.0, 0.0, 0.5, 1.0);
+    // The solid core draws before deferred and is full bright, so mark it emissive.
+    // The faint outer shell blends with alpha 0 here, keeping the light data of what is behind it.
+    lightLevelData = vec4(0.0, 0.0, 0.5, step(0.5, color.a));
 }
