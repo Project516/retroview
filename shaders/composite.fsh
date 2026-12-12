@@ -7,6 +7,7 @@ uniform mat4 gbufferProjectionInverse;
 uniform vec3 fogColor;
 uniform float far;
 uniform float fogEnd;
+uniform float fogDensity;
 uniform int isEyeInWater;
 
 const float retroLevels = 31.0;
@@ -47,7 +48,14 @@ void main() {
         vec3 viewPos = projectAndDivide(gbufferProjectionInverse, ndcPos);
 
         // In water, lava or powder snow, use the game's much shorter fog distance.
-        float fogDistance = isEyeInWater == 0 ? far : min(far, fogEnd);
+        float fluidFogEnd = fogEnd;
+#if MC_VERSION < 11700
+        // 1.16.5 water fog is exponential and sets only fogDensity. It is 98% opaque at 2 / density.
+        if (isEyeInWater == 1) {
+            fluidFogEnd = 2.0 / max(fogDensity, 0.001);
+        }
+#endif
+        float fogDistance = isEyeInWater == 0 ? far : min(far, fluidFogEnd);
         float dist = length(viewPos) / fogDistance;
         float fogFactor = exp(-FOG_DENSITY * (1.0 - dist));
 

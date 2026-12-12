@@ -32,7 +32,7 @@ void main() {
     // Blue is 0 for lit geometry, 0.5 for glowing eyes and particles, and 1 where nothing wrote it.
     bool emissive = abs(lightData.z - 0.5) < 0.25;
     vec3 encodedNormal = texture(colortex2, texcoord).rgb;
-    vec3 normal = normalize((encodedNormal - 0.5) * 2.0);
+    vec3 normal = (encodedNormal - 0.5) * 2.0;
 
     color = texture(colortex0, texcoord);
     float depth = texture(depthtex0, texcoord).r;
