@@ -33,7 +33,7 @@ Created as a simple passion project to bring retro vibes back to modern Minecraf
 
 ## Compatibility
 
-* Requires the latest version of the Iris shader mod
+* Requires the latest Iris release for your Minecraft version
 * Tested on Minecraft 1.16.5 - 26.4
 
 ## Download
