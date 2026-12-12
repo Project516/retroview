@@ -1,0 +1,34 @@
+#version 330 compatibility
+
+#include "/lib/lighting.glsl"
+
+uniform sampler2D gtexture;
+uniform vec4 entityColor;
+
+uniform float alphaTestRef = 0.1;
+
+in vec2 lmcoord;
+in vec2 texcoord;
+in vec4 glcolor;
+in vec3 normal;
+in vec3 feetPlayerPos;
+
+/* RENDERTARGETS: 0 */
+layout(location = 0) out vec4 color;
+
+// This pass runs after deferred, so it lights itself and writes the encoded color deferred leaves.
+void main() {
+    color = texture(gtexture, texcoord) * glcolor;
+    if (color.a < alphaTestRef) {
+        discard;
+    }
+    // Early versions tinted a hurt mob strongly red; vanilla's overlay alpha is faint.
+    color.rgb = mix(color.rgb, entityColor.rgb, min(entityColor.a * 2.0, 1.0));
+
+    vec2 lightmap = clamp((lmcoord * 16.0 - 0.5) / 15.0, 0.0, 1.0);
+    // A hurt or fusing mob flashes as brightly in the dark as in daylight, as in early versions.
+    lightmap.x = max(lightmap.x, clamp(entityColor.a * 4.0, 0.0, 1.0));
+    color.rgb = pow(color.rgb, vec3(2.2));
+    color.rgb *= getLighting(lightmap, normalize(normal), feetPlayerPos);
+    color.rgb = pow(color.rgb, vec3(1.0 / 2.2));
+}
