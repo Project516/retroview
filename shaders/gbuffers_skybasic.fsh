@@ -7,6 +7,7 @@ uniform mat4 gbufferModelView;
 uniform mat4 gbufferProjectionInverse;
 uniform vec3 fogColor;
 uniform vec3 skyColor;
+uniform bool hasSkylight;
 
 in vec4 glcolor;
 
@@ -16,10 +17,12 @@ float fogify(float x, float w) {
 
 vec3 calcSkyColor(vec3 pos) {
     float upDot = dot(pos, gbufferModelView[1].xyz);
-    if (dot(skyColor, skyColor) < 0.001) {
-        return skyColor;
+    vec3 graded = mix(skyColor, fogColor, fogify(max(upDot, 0.0), 0.03));
+    if (hasSkylight) {
+        return graded;
     }
-    return mix(skyColor, fogColor, fogify(max(upDot, 0.0), 0.25));
+    // Ramp in so a near-black sky stays flat without a pop.
+    return mix(skyColor, graded, smoothstep(0.02, 0.12, length(skyColor)));
 }
 
 vec3 screenToView(vec3 screenPos) {
@@ -32,7 +35,7 @@ vec3 screenToView(vec3 screenPos) {
 layout(location = 0) out vec4 color;
 
 void main() {
-    if (renderStage == MC_RENDER_STAGE_STARS) {
+    if (renderStage == MC_RENDER_STAGE_STARS || renderStage == MC_RENDER_STAGE_SUNSET) {
         color = glcolor;
     } else {
         vec3 pos = screenToView(vec3(gl_FragCoord.xy / vec2(viewWidth, viewHeight), 1.0));
