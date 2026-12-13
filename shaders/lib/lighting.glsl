@@ -1,3 +1,4 @@
+#include "/lib/hasSkylight.glsl"
 #include "/lib/shadowDistort.glsl"
 
 uniform sampler2D shadowtex0;
@@ -10,7 +11,6 @@ uniform vec3 moonPosition;
 uniform mat4 gbufferModelViewInverse;
 uniform mat4 shadowModelView;
 uniform mat4 shadowProjection;
-uniform bool hasSkylight;
 
 const vec3 blocklightColor = vec3(1.0, 0.88, 0.76);
 const vec3 skylightColor = vec3(0.05, 0.15, 0.3);
@@ -41,6 +41,8 @@ vec3 getShadow(vec3 shadowScreenPos) {
 
 // Multiplier for linear albedo. lightmap is remapped so level 0 is 0, normal is in world space.
 vec3 getLighting(vec2 lightmap, vec3 normal, vec3 feetPlayerPos) {
+    // Text and nameplates have no vertex normal.
+    normal = length(normal) > 0.001 ? normalize(normal) : vec3(0.0, 1.0, 0.0);
     vec3 lightVector = normalize(shadowLightPosition);
     vec3 worldLightVector = mat3(gbufferModelViewInverse) * lightVector;
 
@@ -72,7 +74,7 @@ vec3 getLighting(vec2 lightmap, vec3 normal, vec3 feetPlayerPos) {
     // The sky lightmap is 0 underground. Scaling by it keeps caves dark,
     // even where the shadow map misses the terrain overhead. The Nether and
     // End have no sky light, so they skip it.
-    float skyAccess = hasSkylight ? lightmap.y : 1.0;
+    float skyAccess = hasSkylight != 0 ? lightmap.y : 1.0;
     vec3 ambient = ambientColor * mix(caveBrightness, skyBrightness, skyAccess);
     vec3 direct = directLight * clamp(dot(worldLightVector, normal), 0.0, 1.0) * shadow * skyAccess;
 

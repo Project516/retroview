@@ -10,9 +10,9 @@ in vec4 glcolor;
 in vec3 normal;
 
 /* RENDERTARGETS: 0,1,2 */
-layout(location = 0) out vec4 color;
-layout(location = 1) out vec4 lightLevelData;
-layout(location = 2) out vec4 encodedNormal;
+#define color gl_FragData[0]
+#define lightLevelData gl_FragData[1]
+#define encodedNormal gl_FragData[2]
 
 void main() {
     color = texture(gtexture, texcoord) * glcolor;

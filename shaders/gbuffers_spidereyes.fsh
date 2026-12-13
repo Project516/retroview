@@ -8,8 +8,8 @@ in vec2 texcoord;
 in vec4 glcolor;
 
 /* RENDERTARGETS: 0,1 */
-layout(location = 0) out vec4 color;
-layout(location = 1) out vec4 lightLevelData;
+#define color gl_FragData[0]
+#define lightLevelData gl_FragData[1]
 
 void main() {
     vec4 texel = texture(gtexture, texcoord);
