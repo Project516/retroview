@@ -70,7 +70,8 @@ vec3 getLighting(vec2 lightmap, vec3 normal, vec3 feetPlayerPos) {
     vec3 shadow = getShadow(shadowScreenPos);
 
     vec3 blocklight = lightmap.x * blocklightColor;
-    vec3 skylight = lightmap.y * skylightColor * skyBrightness;
+    // Newer versions give the End a full sky lightmap that vanilla does not light with.
+    vec3 skylight = hasSkylight != 0 ? lightmap.y * skylightColor * skyBrightness : vec3(0.0);
     // The sky lightmap is 0 underground. Scaling by it keeps caves dark,
     // even where the shadow map misses the terrain overhead. The Nether and
     // End have no sky light, so they skip it.
