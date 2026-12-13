@@ -76,7 +76,9 @@ vec3 getLighting(vec2 lightmap, vec3 normal, vec3 feetPlayerPos) {
     // End have no sky light, so they skip it.
     float skyAccess = hasSkylight != 0 ? lightmap.y : 1.0;
     vec3 ambient = ambientColor * mix(caveBrightness, skyBrightness, skyAccess);
-    vec3 direct = directLight * clamp(dot(worldLightVector, normal), 0.0, 1.0) * shadow * skyAccess;
+    // They have no sun either. Older Iris does not shadow them, so direct light would leak in.
+    float sunAccess = hasSkylight != 0 ? lightmap.y : 0.0;
+    vec3 direct = directLight * clamp(dot(worldLightVector, normal), 0.0, 1.0) * shadow * sunAccess;
 
     return blocklight + skylight + ambient + direct;
 }
