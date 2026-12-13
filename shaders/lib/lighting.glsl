@@ -70,13 +70,16 @@ vec3 getLighting(vec2 lightmap, vec3 normal, vec3 feetPlayerPos) {
     vec3 shadow = getShadow(shadowScreenPos);
 
     vec3 blocklight = lightmap.x * blocklightColor;
-    vec3 skylight = lightmap.y * skylightColor * skyBrightness;
+    // Newer versions give the End a full sky lightmap that vanilla does not light with.
+    vec3 skylight = hasSkylight != 0 ? lightmap.y * skylightColor * skyBrightness : vec3(0.0);
     // The sky lightmap is 0 underground. Scaling by it keeps caves dark,
     // even where the shadow map misses the terrain overhead. The Nether and
     // End have no sky light, so they skip it.
     float skyAccess = hasSkylight != 0 ? lightmap.y : 1.0;
     vec3 ambient = ambientColor * mix(caveBrightness, skyBrightness, skyAccess);
-    vec3 direct = directLight * clamp(dot(worldLightVector, normal), 0.0, 1.0) * shadow * skyAccess;
+    // The Nether and End have no sun. Older Iris does not shadow them, so direct light would leak in.
+    float sunAccess = hasSkylight != 0 ? lightmap.y : 0.0;
+    vec3 direct = directLight * clamp(dot(worldLightVector, normal), 0.0, 1.0) * shadow * sunAccess;
 
     return blocklight + skylight + ambient + direct;
 }

@@ -3,6 +3,7 @@
 #include "/lib/hasSkylight.glsl"
 
 uniform sampler2D gtexture;
+uniform vec3 fogColor;
 uniform vec3 skyColor;
 
 uniform float alphaTestRef = 0.1;
@@ -19,9 +20,7 @@ void main() {
         discard;
     }
     if (hasSkylight == 0) {
-        color.a *= smoothstep(0.02, 0.12, length(skyColor));
-    }
-    if (color.a <= 0.0) {
-        discard;
+        // Older versions clear to fog color behind a dark sky and newer ones clear to black, so draw it.
+        color = mix(vec4(fogColor, 1.0), color, smoothstep(0.02, 0.12, length(skyColor)));
     }
 }
