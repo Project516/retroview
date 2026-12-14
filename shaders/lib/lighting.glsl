@@ -21,6 +21,12 @@ const float nightBrightness = 0.15;
 const float caveBrightness = 0.05;
 const vec3 ambientColor = vec3(0.1);
 
+#if MC_VERSION >= 12109
+uniform float endFlashIntensity;
+// The End's sky light color (#ac60cd), linearized.
+const vec3 endFlashColor = vec3(0.42, 0.12, 0.62);
+#endif
+
 vec3 getShadow(vec3 shadowScreenPos) {
     float transparentShadow = step(shadowScreenPos.z, texture(shadowtex0, shadowScreenPos.xy).r);
 
@@ -81,5 +87,10 @@ vec3 getLighting(vec2 lightmap, vec3 normal, vec3 feetPlayerPos) {
     float sunAccess = hasSkylight != 0 ? lightmap.y : 0.0;
     vec3 direct = directLight * clamp(dot(worldLightVector, normal), 0.0, 1.0) * shadow * sunAccess;
 
-    return blocklight + skylight + ambient + direct;
+    vec3 light = blocklight + skylight + ambient + direct;
+#if MC_VERSION >= 12109
+    // End flashes light open ground purple, as vanilla's lightmap does.
+    light += endFlashColor * endFlashIntensity * lightmap.y;
+#endif
+    return light;
 }
