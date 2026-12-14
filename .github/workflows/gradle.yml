@@ -7,6 +7,19 @@ on:
     branches: [ "master", "develop" ]
 
 jobs:
+  validate-shaders:
+
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+
+    steps:
+    - uses: actions/checkout@v7
+    - name: Install glslangValidator
+      run: sudo apt-get update && sudo apt-get install -y glslang-tools
+    - name: Compile every shader for each supported Minecraft version
+      run: ./validate-shaders.sh
+
   build:
 
     runs-on: ubuntu-latest
@@ -28,17 +41,6 @@ jobs:
 
     - name: Build with Gradle Wrapper
       run: ./gradlew build
-
-    # NOTE: The Gradle Wrapper is the default and recommended way to run Gradle (https://docs.gradle.org/current/userguide/gradle_wrapper.html).
-    # If your project does not have the Gradle Wrapper configured, you can use the following configuration to run Gradle with a specified version.
-    #
-    # - name: Setup Gradle
-    #   uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
-    #   with:
-    #     gradle-version: '8.9'
-    #
-    # - name: Build with Gradle 8.9
-    #   run: gradle build
 
   dependency-submission:
 
