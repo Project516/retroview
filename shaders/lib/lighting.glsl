@@ -57,7 +57,8 @@ vec3 getLighting(vec2 lightmap, vec3 normal, vec3 feetPlayerPos) {
     vec3 moonDirection = normalize(mat3(gbufferModelViewInverse) * moonPosition);
     float sunUp = smoothstep(-0.15, 0.15, sunDirection.y);
     float moonUp = smoothstep(-0.15, 0.15, moonDirection.y);
-    float skyBrightness = mix(nightBrightness, 1.0, sunUp);
+    // The Nether and End have no day, but some versions still move their sun.
+    float skyBrightness = hasSkylight != 0 ? mix(nightBrightness, 1.0, sunUp) : 1.0;
     vec3 directLight = mix(moonlightColor * moonlightStrength * moonUp, sunlightColor, sunUp);
 
     vec3 blocklight = lightmap.x * blocklightColor;
