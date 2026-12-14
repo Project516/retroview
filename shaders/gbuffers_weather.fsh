@@ -14,7 +14,7 @@ in vec4 glcolor;
 
 void main() {
     color = texture(gtexture, texcoord) * glcolor;
-    color *= texture(lightmap, lmcoord);
+    color.rgb *= texture(lightmap, lmcoord).rgb;
     if (color.a < alphaTestRef) {
         discard;
     }

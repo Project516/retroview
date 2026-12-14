@@ -23,7 +23,9 @@ void main() {
     // A hurt or fusing mob flashes as brightly in the dark as in daylight, as in early versions.
     float flash = clamp(entityColor.a * 4.0, 0.0, 1.0);
     lightLevelData = vec4(max(lmcoord.x, flash), lmcoord.y, 0.0, 1.0);
-    encodedNormal = vec4(normal * 0.5 + 0.5, 1.0);
+    // Scaled mobs (babies, big slimes) have non-unit normals that would clip when stored.
+    vec3 n = length(normal) > 0.001 ? normalize(normal) : normal;
+    encodedNormal = vec4(n * 0.5 + 0.5, 1.0);
     if (color.a < alphaTestRef) {
         discard;
     }

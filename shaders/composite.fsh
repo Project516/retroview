@@ -37,27 +37,31 @@ layout(location = 0) out vec4 color;
 
 void main() {
     vec2 screenSize = vec2(textureSize(colortex0, 0));
-    vec2 lowUV = floor(texcoord * screenSize / retroPixelScale) * retroPixelScale / screenSize;
+    vec2 lowUV = (floor(texcoord * screenSize / retroPixelScale) + 0.5) * retroPixelScale / screenSize;
 
     color = texture(colortex0, lowUV);
     color.rgb = pow(color.rgb, vec3(2.2));
 
     float depth = texture(depthtex0, lowUV).r;
-    if (depth < 1.0) {
-        vec3 ndcPos = vec3(lowUV.xy, depth) * 2.0 - 1.0;
-        vec3 viewPos = projectAndDivide(gbufferProjectionInverse, ndcPos);
+    // Seen from inside water, lava or powder snow, the sky is fully fogged, as in vanilla.
+    if (depth < 1.0 || isEyeInWater != 0) {
+        float fogFactor = 1.0;
+        if (depth < 1.0) {
+            vec3 ndcPos = vec3(lowUV.xy, depth) * 2.0 - 1.0;
+            vec3 viewPos = projectAndDivide(gbufferProjectionInverse, ndcPos);
 
-        // In water, lava or powder snow, use the game's much shorter fog distance.
-        float fluidFogEnd = fogEnd;
+            // In water, lava or powder snow, use the game's much shorter fog distance.
+            float fluidFogEnd = fogEnd;
 #if MC_VERSION < 11700
-        // 1.16.5 water fog is exponential and sets only fogDensity. It is 98% opaque at 2 / density.
-        if (isEyeInWater == 1) {
-            fluidFogEnd = 2.0 / max(fogDensity, 0.001);
-        }
+            // 1.16.5 water fog is exponential and sets only fogDensity. It is 98% opaque at 2 / density.
+            if (isEyeInWater == 1) {
+                fluidFogEnd = 2.0 / max(fogDensity, 0.001);
+            }
 #endif
-        float fogDistance = isEyeInWater == 0 ? far : min(far, fluidFogEnd);
-        float dist = length(viewPos) / fogDistance;
-        float fogFactor = exp(-FOG_DENSITY * (1.0 - dist));
+            float fogDistance = isEyeInWater == 0 ? far : min(far, fluidFogEnd);
+            float dist = length(viewPos) / fogDistance;
+            fogFactor = exp(-FOG_DENSITY * (1.0 - dist));
+        }
 
         color.rgb = mix(color.rgb, pow(fogColor, vec3(2.2)), clamp(fogFactor, 0.0, 1.0));
     }

@@ -14,7 +14,7 @@ in vec3 normal;
 #define lightLevelData gl_FragData[1]
 #define encodedNormal gl_FragData[2]
 
-// Composite lights these from lightLevelData, so the vanilla lightmap is not applied here.
+// Deferred lights these from lightLevelData, so the vanilla lightmap is not applied here.
 void main() {
     color = texture(gtexture, texcoord) * glcolor;
     if (color.a < alphaTestRef) {

@@ -60,15 +60,6 @@ vec3 getLighting(vec2 lightmap, vec3 normal, vec3 feetPlayerPos) {
     float skyBrightness = mix(nightBrightness, 1.0, sunUp);
     vec3 directLight = mix(moonlightColor * moonlightStrength * moonUp, sunlightColor, sunUp);
 
-    vec3 shadowViewPos = (shadowModelView * vec4(feetPlayerPos, 1.0)).xyz;
-    vec4 shadowClipPos = shadowProjection * vec4(shadowViewPos, 1.0);
-    shadowClipPos.z -= 0.001;
-    shadowClipPos.xyz = distortShadowClipPos(shadowClipPos.xyz);
-    vec3 shadowNdcPos = shadowClipPos.xyz / shadowClipPos.w;
-    vec3 shadowScreenPos = shadowNdcPos * 0.5 + 0.5;
-
-    vec3 shadow = getShadow(shadowScreenPos);
-
     vec3 blocklight = lightmap.x * blocklightColor;
     // Newer versions give the End a full sky lightmap that vanilla does not light with.
     vec3 skylight = hasSkylight != 0 ? lightmap.y * skylightColor * skyBrightness : vec3(0.0);
@@ -79,7 +70,20 @@ vec3 getLighting(vec2 lightmap, vec3 normal, vec3 feetPlayerPos) {
     vec3 ambient = ambientColor * mix(caveBrightness, skyBrightness, skyAccess);
     // The Nether and End have no sun. Older Iris does not shadow them, so direct light would leak in.
     float sunAccess = hasSkylight != 0 ? lightmap.y : 0.0;
-    vec3 direct = directLight * clamp(dot(worldLightVector, normal), 0.0, 1.0) * shadow * sunAccess;
+    float facing = clamp(dot(worldLightVector, normal), 0.0, 1.0);
+    vec3 direct = vec3(0.0);
+    // Only sample the shadow map where direct light can reach.
+    if (sunAccess > 0.0 && facing > 0.0) {
+        vec3 shadowViewPos = (shadowModelView * vec4(feetPlayerPos, 1.0)).xyz;
+        vec4 shadowClipPos = shadowProjection * vec4(shadowViewPos, 1.0);
+        shadowClipPos.z -= 0.001;
+        shadowClipPos.xyz = distortShadowClipPos(shadowClipPos.xyz);
+        vec3 shadowScreenPos = (shadowClipPos.xyz / shadowClipPos.w) * 0.5 + 0.5;
+        // Past the shadow map there is no shadow data, and sampling would clamp to its edge.
+        bool inShadowMap = all(lessThan(abs(shadowScreenPos - 0.5), vec3(0.5)));
+        vec3 shadow = inShadowMap ? getShadow(shadowScreenPos) : vec3(1.0);
+        direct = directLight * facing * shadow * sunAccess;
+    }
 
     return blocklight + skylight + ambient + direct;
 }
