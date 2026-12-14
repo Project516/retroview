@@ -2,9 +2,9 @@ name: Format
 
 on:
   push:
-    branches: [ "master" ]
+    branches: [ "master", "develop" ]
   pull_request:
-    branches: [ "master" ]
+    branches: [ "master", "develop" ]
 
 jobs:
   clang-format:
@@ -18,7 +18,7 @@ jobs:
 
     # Pinned so a new clang-format release cannot reformat the tree in CI.
     - name: Install clang-format
-      run: sudo apt-get install -y clang-format-18
+      run: sudo apt-get update && sudo apt-get install -y clang-format-18
 
     - name: Check formatting
       env:
