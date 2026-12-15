@@ -11,7 +11,8 @@ in vec4 glcolor;
 #define color gl_FragData[0]
 
 void main() {
-    color = glcolor * texture(lightmap, lmcoord);
+    color = glcolor;
+    color.rgb *= texture(lightmap, lmcoord).rgb;
     if (color.a < alphaTestRef) {
         discard;
     }
