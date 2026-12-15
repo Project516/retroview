@@ -16,7 +16,7 @@ retroview instantly transforms your Minecraft world with a classic retro screen 
 * Extremely lightweight: Runs smoothly even on lower-end PCs
 * Easy installation through Iris
 * Works perfectly with vanilla Minecraft and most resource packs
-* Supports all Minecraft versions
+* Supports Minecraft 1.16.5 through 26.4
 
 ## Why would you want this?
 
