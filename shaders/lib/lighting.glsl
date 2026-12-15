@@ -23,6 +23,7 @@ const vec3 ambientColor = vec3(0.1);
 
 #if MC_VERSION >= 12109
 uniform float endFlashIntensity;
+uniform bool heavyFog;
 // The End's sky light color (#ac60cd), linearized.
 const vec3 endFlashColor = vec3(0.42, 0.12, 0.62);
 #endif
@@ -90,7 +91,8 @@ vec3 getLighting(vec2 lightmap, vec3 normal, vec3 feetPlayerPos) {
     vec3 light = blocklight + skylight + ambient + direct;
 #if MC_VERSION >= 12109
     // End flashes light open ground purple, as vanilla's lightmap does.
-    light += endFlashColor * endFlashIntensity * lightmap.y;
+    // Vanilla dims the flash to a third in the dragon fight's fog.
+    light += endFlashColor * endFlashIntensity * (heavyFog ? 1.0 / 3.0 : 1.0) * lightmap.y;
 #endif
     return light;
 }
