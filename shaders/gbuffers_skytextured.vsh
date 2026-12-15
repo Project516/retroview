@@ -2,9 +2,11 @@
 
 out vec2 texcoord;
 out vec4 glcolor;
+out float vertexDistance;
 
 void main() {
     gl_Position = ftransform();
     texcoord = (gl_TextureMatrix[0] * gl_MultiTexCoord0).xy;
     glcolor = gl_Color;
+    vertexDistance = length((gl_ModelViewMatrix * gl_Vertex).xyz);
 }
