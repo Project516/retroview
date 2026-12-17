@@ -36,7 +36,9 @@ void main() {
 
 #if MC_VERSION < 11700
     lightLevelData = vec4(max(lmcoord.x, flash), lmcoord.y, 0.0, 1.0);
-    encodedNormal = vec4(normal * 0.5 + 0.5, 1.0);
+    // Scaled mobs have non-unit normals that would clip when stored.
+    vec3 n = length(normal) > 0.001 ? normalize(normal) : normal;
+    encodedNormal = vec4(n * 0.5 + 0.5, 1.0);
 #else
     vec2 lightmap = clamp((lmcoord * 16.0 - 0.5) / 15.0, 0.0, 1.0);
     lightmap.x = max(lightmap.x, flash);
