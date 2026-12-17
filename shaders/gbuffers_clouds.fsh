@@ -8,7 +8,7 @@ in vec2 texcoord;
 in vec4 glcolor;
 
 /* RENDERTARGETS: 0 */
-layout(location = 0) out vec4 color;
+#define color gl_FragData[0]
 
 void main() {
     color = texture(gtexture, texcoord) * glcolor;

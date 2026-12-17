@@ -16,7 +16,7 @@ retroview instantly transforms your Minecraft world with a classic retro screen 
 * Extremely lightweight: Runs smoothly even on lower-end PCs
 * Easy installation through Iris
 * Works perfectly with vanilla Minecraft and most resource packs
-* Supports all Minecraft versions
+* Supports Minecraft 1.16.5 through 26.4.1
 
 ## Why would you want this?
 
@@ -33,8 +33,8 @@ Created as a simple passion project to bring retro vibes back to modern Minecraf
 
 ## Compatibility
 
-* Requires the Iris shader mod
-* Tested on Minecraft 1.16.5 - 26.3
+* Requires the latest Iris release for your Minecraft version
+* Tested on Minecraft 1.16.5 - 26.4.1
 
 ## Download
 

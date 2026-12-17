@@ -8,13 +8,13 @@ in vec2 texcoord;
 in vec4 glcolor;
 
 /* RENDERTARGETS: 0,1 */
-layout(location = 0) out vec4 color;
-layout(location = 1) out vec4 lightLevelData;
+#define color gl_FragData[0]
+#define lightLevelData gl_FragData[1]
 
 void main() {
     vec4 texel = texture(gtexture, texcoord);
     color = texel * glcolor;
-    // Blue 0.5 marks the pixel emissive, so composite leaves it unlit.
+    // Blue 0.5 marks the pixel emissive, so deferred leaves it unlit.
     lightLevelData = vec4(0.0, 0.0, 0.5, 1.0);
     // Resource packs may fill eye textures with opaque black, which would cover the body.
     if (color.a < alphaTestRef || texel.rgb == vec3(0.0)) {
