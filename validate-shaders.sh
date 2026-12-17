@@ -9,7 +9,7 @@ exec python3 -I - "$@" <<'EOF'
 import pathlib, re, subprocess, sys, tempfile
 
 root = pathlib.Path("shaders")
-versions = [11605, 11701, 11802, 12001, 12104, 12109, 12111, 260100, 260400]
+versions = [11605, 11701, 11802, 12001, 12101, 12104, 12109, 12111, 260100, 260400]
 # Iris defines these; only the sky shaders use them.
 stages = "#define MC_RENDER_STAGE_SUNSET 2\n#define MC_RENDER_STAGE_STARS 4\n"
 failures = []
