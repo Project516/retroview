@@ -9,7 +9,7 @@ A simple, lightweight, retro-style shader pack for Minecraft!
 
 ## Trailer
 
-[![Watch the retroview trailer on YouTube](https://i.ytimg.com/vi/dy44scBqEso/maxresdefault.jpg)](https://www.youtube.com/watch?v=dy44scBqEso)
+<a href="https://www.youtube.com/watch?v=dy44scBqEso"><img src="https://i.ytimg.com/vi/dy44scBqEso/maxresdefault.jpg" alt="Watch the retroview trailer on YouTube" width="480"></a>
 
 The 2011 Minecraft trailer, remade shot for shot and filmed in game with retroview. [Watch it on YouTube](https://www.youtube.com/watch?v=dy44scBqEso).
 
