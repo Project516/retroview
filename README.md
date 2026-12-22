@@ -7,6 +7,12 @@
 
 A simple, lightweight, retro-style shader pack for Minecraft!
 
+## Trailer
+
+[![Watch the retroview trailer on YouTube](https://i.ytimg.com/vi/dy44scBqEso/maxresdefault.jpg)](https://www.youtube.com/watch?v=dy44scBqEso)
+
+The 2011 Minecraft trailer, remade shot for shot and filmed in game with retroview. [Watch it on YouTube](https://www.youtube.com/watch?v=dy44scBqEso).
+
 ## What does it add?
 
 retroview instantly transforms your Minecraft world with a classic retro screen look, giving everything that retro, pixelated, console feel. It’s pure visual nostalgia layered right on top of vanilla (or your favorite resource packs). No new blocks, no new mechanics. Just a charming retro filter that makes every world feel fresh and different.
