@@ -12,4 +12,6 @@ update();
 
 const film = document.getElementById("film"), pause = document.getElementById("pause");
 pause.addEventListener("click", () => (film.paused ? film.play() : film.pause()));
-for (const type of ["play", "pause"]) film.addEventListener(type, () => { pause.textContent = film.paused ? "Play video" : "Pause video"; });
+const label = () => { pause.textContent = film.paused ? "Play video" : "Pause video"; };
+for (const type of ["play", "pause"]) film.addEventListener(type, label);
+label();
