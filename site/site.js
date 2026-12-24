@@ -6,6 +6,10 @@ const drag = (e) => {
   update();
 };
 amount.addEventListener("input", update);
-stage.addEventListener("pointerdown", (e) => { stage.setPointerCapture(e.pointerId); drag(e); });
-stage.addEventListener("pointermove", (e) => { if (e.buttons) drag(e); });
+stage.addEventListener("pointerdown", (e) => {
+  if (!(e.buttons & 1)) return;
+  stage.setPointerCapture(e.pointerId);
+  drag(e);
+});
+stage.addEventListener("pointermove", (e) => { if (e.buttons & 1) drag(e); });
 update();
