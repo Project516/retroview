@@ -5,7 +5,7 @@
 
 ![retroview shader](https://raw.githubusercontent.com/Project516/retroview/refs/heads/master/assets/screenshots/tagia.png)
 
-A simple, lightweight, retro-style shader pack for Minecraft!
+A simple, lightweight, retro-style shader pack for Minecraft! See it in action at [retroview.project516.dev](https://retroview.project516.dev).
 
 ## Trailer
 

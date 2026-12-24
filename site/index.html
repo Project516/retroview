@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>retroview, a retro shader pack for Minecraft</title>
+<meta name="description" content="A lightweight shader pack that gives Minecraft big pixels, fewer colors and scanlines. Runs on Iris, Minecraft 1.16.5 through 26.4.1.">
+<meta name="theme-color" content="#0f1a26">
+<link rel="canonical" href="https://retroview.project516.dev/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="retroview, a retro shader pack for Minecraft">
+<meta property="og:description" content="Big pixels, fewer colors and faint scanlines, in a 54 KB download.">
+<meta property="og:url" content="https://retroview.project516.dev/">
+<meta property="og:image" content="https://retroview.project516.dev/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="font.css">
+<link rel="stylesheet" href="style.css">
+<script src="site.js" defer></script>
+</head>
+<body>
+<header class="hero">
+  <video class="hero-film" src="img/day.mp4" poster="img/first.webp" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <img class="hero-still" src="img/still.webp" alt="">
+  <nav aria-label="Main">
+    <a class="name" href="#top">retroview</a>
+    <a href="#try">Compare</a>
+    <a href="#install">Install</a>
+    <a href="https://github.com/Project516/retroview">GitHub</a>
+  </nav>
+  <div class="offer" id="top">
+    <h1>Minecraft with a retro console look</h1>
+    <p>retroview is a free shader pack that turns your world into big pixels, fewer colors and faint scanlines.</p>
+    <div class="actions">
+      <a class="button" href="https://modrinth.com/shader/retroview">Get it on Modrinth</a>
+      <a href="https://curseforge.com/minecraft/shaders/retroview">Get it on CurseForge</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="try" id="try">
+    <h2>Drag to see the difference</h2>
+    <div class="stage" id="stage">
+      <img src="img/before.webp" width="1920" height="1080" draggable="false" alt="A village garden with torches and a player by a door, with shaders off">
+      <img class="after" src="img/retroview.webp" width="1920" height="1080" draggable="false" alt="The same garden with retroview on">
+      <div class="split" aria-hidden="true"></div>
+    </div>
+    <input id="amount" type="range" min="0" max="100" value="45" aria-label="Compare before and after">
+  </section>
+
+  <section class="scenes" aria-labelledby="scenes-title">
+    <h2 id="scenes-title">Every place keeps its own mood</h2>
+    <figure class="rain"><img src="img/rain.webp" width="768" height="432" loading="lazy" alt="A farm with torches and a wooden house in heavy rain, seen through retroview"></figure>
+    <figure class="desert"><img src="img/desert.webp" width="768" height="432" loading="lazy" alt="A player standing on a dune in a wide desert under a blue sky"></figure>
+    <figure class="redstone"><img src="img/redstone.webp" width="768" height="432" loading="lazy" alt="A lit redstone circuit running to a piston"></figure>
+    <figure class="nether"><img src="img/nether.webp" width="1920" height="1128" loading="lazy" alt="Lava falls and a lava lake in the Nether"></figure>
+  </section>
+
+  <section class="light">
+    <p class="size">54 KB</p>
+    <div>
+      <h2>That is the whole download</h2>
+      <p>retroview is made to run smoothly on lower-end PCs. It adds no blocks and changes no rules, so you can turn it on in any world and turn it off again.</p>
+      <dl>
+        <div><dt>Minecraft</dt><dd>1.16.5 through 26.4.1</dd></div>
+        <div><dt>Needs</dt><dd>The latest Iris for your version</dd></div>
+        <div><dt>Resource packs</dt><dd>Works with most of them</dd></div>
+        <div><dt>Price</dt><dd>Free and open source (GPL)</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="trailer">
+    <a href="https://www.youtube.com/watch?v=dy44scBqEso">
+      <img src="img/shore.webp" width="768" height="432" loading="lazy" alt="">
+      <span class="trailer-words">
+        <strong>The 2011 Minecraft trailer, remade shot for shot</strong>
+        <span>Every shot was filmed in the game with retroview.</span>
+        <span class="button">Watch on YouTube</span>
+      </span>
+    </a>
+  </section>
+
+  <section class="install" id="install">
+    <h2>Install it in three steps</h2>
+    <ol>
+      <li><h3>Install Iris</h3><p>Get the latest version for your Minecraft from <a href="https://www.irisshaders.dev/">irisshaders.dev</a>.</p></li>
+      <li><h3>Download retroview</h3><p>Take the zip from <a href="https://modrinth.com/shader/retroview">Modrinth</a> or <a href="https://curseforge.com/minecraft/shaders/retroview">CurseForge</a>. Leave it zipped.</p></li>
+      <li><h3>Turn it on</h3><p>In Minecraft, open Video Settings, then Shader Packs. Drop the zip into the window, select retroview and press Apply.</p></li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Made by <a href="https://project516.dev">project516</a>. <a href="https://github.com/Project516/retroview/releases">Release notes</a> and <a href="https://github.com/Project516/retroview/issues">bug reports</a> are on GitHub.</p>
+  <p>Trailer scenes use builds and seeds from Minecraft@Home.</p>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</p>
+</footer>
+</body>
+</html>
