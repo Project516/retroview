@@ -20,7 +20,7 @@
 </head>
 <body>
 <header class="hero">
-  <video id="film" class="hero-film" src="img/day.mp4" poster="img/first.webp" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
+  <video class="hero-film" src="img/day.mp4" poster="img/first.webp" autoplay loop muted playsinline preload="auto" aria-hidden="true" tabindex="-1"></video>
   <img class="hero-still" src="img/still.webp" alt="">
   <nav aria-label="Main">
     <a class="name" href="#top">retroview</a>
@@ -34,33 +34,27 @@
     <div class="actions">
       <a class="button" href="https://modrinth.com/shader/retroview">Get it on Modrinth</a>
       <a href="https://curseforge.com/minecraft/shaders/retroview">Get it on CurseForge</a>
-      <button id="pause" type="button">Pause video</button>
     </div>
   </div>
 </header>
 
 <main>
   <section class="try" id="try">
-    <div class="try-head">
-      <h2>Same garden, with and without retroview</h2>
-      <p>Drag across the picture. The left side is Minecraft with shaders off, and the right side is retroview at the same moment.</p>
-    </div>
+    <h2>Drag to see the difference</h2>
     <div class="stage" id="stage">
       <img src="img/before.webp" width="1920" height="1080" draggable="false" alt="A village garden with torches and a player by a door, with shaders off">
       <img class="after" src="img/retroview.webp" width="1920" height="1080" draggable="false" alt="The same garden with retroview on">
       <div class="split" aria-hidden="true"></div>
     </div>
-    <label class="compare">Compare before and after
-      <input id="amount" type="range" min="0" max="100" value="45">
-    </label>
+    <input id="amount" type="range" min="0" max="100" value="45" aria-label="Compare before and after">
   </section>
 
   <section class="scenes" aria-labelledby="scenes-title">
     <h2 id="scenes-title">Every place keeps its own mood</h2>
-    <figure class="rain"><img src="img/rain.webp" width="768" height="432" loading="lazy" alt="A farm with torches and a wooden house in heavy rain, seen through retroview"><figcaption>Rain over a farm, with torches still warm</figcaption></figure>
-    <figure class="desert"><img src="img/desert.webp" width="768" height="432" loading="lazy" alt="A player standing on a dune in a wide desert under a blue sky"><figcaption>Desert at midday</figcaption></figure>
-    <figure class="redstone"><img src="img/redstone.webp" width="768" height="432" loading="lazy" alt="A lit redstone circuit running to a piston"><figcaption>Powered redstone</figcaption></figure>
-    <figure class="nether"><img src="img/nether.webp" width="1920" height="1128" loading="lazy" alt="Lava falls and a lava lake in the Nether"><figcaption>The Nether, where lava lights the rock around it</figcaption></figure>
+    <figure class="rain"><img src="img/rain.webp" width="768" height="432" loading="lazy" alt="A farm with torches and a wooden house in heavy rain, seen through retroview"></figure>
+    <figure class="desert"><img src="img/desert.webp" width="768" height="432" loading="lazy" alt="A player standing on a dune in a wide desert under a blue sky"></figure>
+    <figure class="redstone"><img src="img/redstone.webp" width="768" height="432" loading="lazy" alt="A lit redstone circuit running to a piston"></figure>
+    <figure class="nether"><img src="img/nether.webp" width="1920" height="1128" loading="lazy" alt="Lava falls and a lava lake in the Nether"></figure>
   </section>
 
   <section class="light">

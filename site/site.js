@@ -9,9 +9,3 @@ amount.addEventListener("input", update);
 stage.addEventListener("pointerdown", (e) => { stage.setPointerCapture(e.pointerId); drag(e); });
 stage.addEventListener("pointermove", (e) => { if (e.buttons) drag(e); });
 update();
-
-const film = document.getElementById("film"), pause = document.getElementById("pause");
-pause.addEventListener("click", () => (film.paused ? film.play() : film.pause()));
-const label = () => { pause.textContent = film.paused ? "Play video" : "Pause video"; };
-for (const type of ["play", "pause"]) film.addEventListener(type, label);
-label();
