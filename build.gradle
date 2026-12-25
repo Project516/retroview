@@ -8,7 +8,6 @@ import java.nio.file.LinkOption
 
 plugins {
     id "net.fabricmc.fabric-loom" version "${loom_version}"
-    id "maven-publish"
 }
 
 version = project.mod_version
@@ -45,12 +44,6 @@ java {
     toolchain {
         languageVersion = JavaLanguageVersion.of(25)
     }
-
-    withSourcesJar()
-}
-
-tasks.withType(JavaCompile).configureEach {
-    options.release = 25
 }
 
 def shaderpackDevName = "${archives_name}-dev"
